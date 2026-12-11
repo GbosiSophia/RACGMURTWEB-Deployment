@@ -1,0 +1,27 @@
+{
+    "project": "RACGMURTWEB",
+    "model": "CNN_Character_v2",
+    "model_file": "CNN_Character_v2.keras",
+    "model_type": "Character-based 1D CNN",
+    "input_type": "Raw URL string",
+    "maximum_input_length": 222,
+    "output_interpretation": {
+        "1": "Phishing",
+        "0": "Legitimate"
+    },
+    "decision_policy": {
+        "false_negative_cost": 10,
+        "false_positive_cost": 5,
+        "verification_cost": 1,
+        "confidence_threshold": 0.8,
+        "actions": [
+            "Allow",
+            "Block",
+            "Verify"
+        ]
+    },
+    "framework": "TensorFlow/Keras",
+    "framework_version": "2.21.0",
+    "deployment_framework": "Flask",
+    "deployment_platform": "Render"
+}
