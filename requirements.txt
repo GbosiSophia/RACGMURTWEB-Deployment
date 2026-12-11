@@ -1,4 +1,4 @@
 Flask
 gunicorn
 numpy
-ai-edge-litert
+ai-edge-litert==2.4.1
