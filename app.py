@@ -178,8 +178,14 @@ def predict():
         # The model accepts raw URL strings.
         input_tensor = tf.constant([url], dtype=tf.string)
 
-        prediction = model.predict(input_tensor, verbose=0)
-        p_phishing = float(np.asarray(prediction).reshape(-1)[0])
+        # Run direct TensorFlow inference instead of model.predict().
+        # This avoids unnecessary prediction-dataset overhead.
+        
+        prediction = model(input_tensor, training=False)
+        
+        p_phishing = float(
+            np.asarray(prediction.numpy()).reshape(-1)[0]
+        )
 
         if not np.isfinite(p_phishing) or not 0 <= p_phishing <= 1:
             raise ValueError("Invalid model probability.")
